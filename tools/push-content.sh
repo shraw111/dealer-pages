@@ -4,8 +4,8 @@
 set -euo pipefail
 ORG=shraw111
 SITE=dealer-pages
-PAGES=(nav footer index northgate/nav riverside/nav hillcrest/nav
-  northgate/weekend-sale northgate/autumn-offer riverside/winter-health-check hillcrest/open-day)
+if [ "$#" -gt 0 ]; then PAGES=("$@"); else PAGES=(nav footer index northgate/nav riverside/nav hillcrest/nav
+  northgate/weekend-sale northgate/finance-offer northgate/autumn-offer riverside/winter-health-check hillcrest/open-day); fi
 
 echo "Signing in to Adobe (a browser window opens)..."
 TOKEN=$(npx -y github:adobe-rnd/da-auth-helper token)
