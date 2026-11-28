@@ -17,6 +17,7 @@ function el(tag, className, text) {
  */
 export default async function decorate(block) {
   const config = readBlockConfig(block);
+  if (!document.getElementById('models')) block.id = 'models';
   const catalog = await getCatalog();
   const dealer = config.dealer || '';
   const testDrive = catalog?.destinations.find((d) => d.id === 'test-drive');

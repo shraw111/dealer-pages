@@ -20,6 +20,7 @@ function el(tag, className, text) {
  */
 export default async function decorate(block) {
   const config = readBlockConfig(block);
+  if (!document.getElementById('offers')) block.id = 'offers';
   const q = new URLSearchParams(window.location.search);
   const modelId = (config.model || q.get('model') || '').toLowerCase();
   const onlyDealer = config.dealer || '';
