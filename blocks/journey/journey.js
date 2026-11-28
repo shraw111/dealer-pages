@@ -3,7 +3,7 @@ import {
   lang, market, t, tf,
 } from '../../scripts/i18n.js';
 import {
-  distanceKm, getCatalog, money, sendEnquiry, tracking,
+  distanceKm, getCampaigns, getCatalog, money, sendEnquiry, tracking,
 } from '../../scripts/catalog.js';
 
 const TITLES = {
@@ -105,7 +105,7 @@ export default async function decorate(block) {
   const step = config.step || 'test-drive';
   const sendTo = config['send-to'] || '';
   const q = new URLSearchParams(window.location.search);
-  const catalog = await getCatalog();
+  const [catalog, campaigns] = await Promise.all([getCatalog(), getCampaigns()]);
   const model = catalog?.models.find((m) => m.id === q.get('model'));
   const dealer = catalog?.dealers.find((d) => d.id === q.get('dealer'));
   const version = model?.versions.find((v) => v === q.get('version'));
@@ -115,7 +115,10 @@ export default async function decorate(block) {
   const fact = (k, v) => { if (v) facts.append(el('dt', '', t(k)), el('dd', '', v)); };
   fact('Car', model ? `${model.name}${version ? ` ${version}` : ''}` : '');
   fact('Dealership', dealer ? `${dealer.name}${lang() === 'ja' ? '　' : ', '}${dealer.address}` : '');
-  fact('From offer', q.get('campaign') ? q.get('campaign').replace(/-/g, ' ') : '');
+  const fromOffer = q.get('campaign')
+    ? (campaigns.find((c) => c.path.split('/').pop() === q.get('campaign') && (!dealer || c.dealer === dealer.id))?.title ?? q.get('campaign').replace(/-/g, ' '))
+    : '';
+  fact('From offer', fromOffer);
   if (facts.children.length) out.push(facts);
 
   if (step === 'configure' && model) {
