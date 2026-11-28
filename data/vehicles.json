@@ -1,0 +1,179 @@
+{
+  "note": "Illustrative vehicle catalogue for the prototype. In production this comes from the vehicle data feed.",
+  "markets": [
+    {
+      "id": "uk",
+      "name": "Nissan UK",
+      "maxDealerDiscount": 2000,
+      "dealers": [
+        "northgate",
+        "riverside",
+        "hillcrest"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "ariya",
+      "name": "Nissan Ariya",
+      "short": "Ariya",
+      "page": "/vehicles/ariya",
+      "fromPrice": 39645,
+      "versions": [
+        "Engage",
+        "Evolve",
+        "Advance"
+      ]
+    },
+    {
+      "id": "qashqai",
+      "name": "Nissan Qashqai",
+      "short": "Qashqai",
+      "page": "/vehicles/qashqai",
+      "fromPrice": 30535,
+      "versions": [
+        "Acenta Premium",
+        "N-Connecta",
+        "Tekna"
+      ]
+    },
+    {
+      "id": "juke",
+      "name": "Nissan Juke",
+      "short": "Juke",
+      "page": "/vehicles/juke",
+      "fromPrice": 22990,
+      "versions": [
+        "Acenta",
+        "N-Connecta",
+        "Tekna"
+      ]
+    },
+    {
+      "id": "leaf",
+      "name": "Nissan Leaf",
+      "short": "Leaf",
+      "page": "/vehicles/leaf",
+      "fromPrice": 28495,
+      "versions": [
+        "Acenta",
+        "N-Connecta"
+      ]
+    },
+    {
+      "id": "x-trail",
+      "name": "Nissan X-Trail",
+      "short": "X-Trail",
+      "page": "/vehicles/x-trail",
+      "fromPrice": 37995,
+      "versions": [
+        "N-Connecta",
+        "Tekna"
+      ]
+    }
+  ],
+  "destinations": [
+    {
+      "id": "form",
+      "label": "The booking form on this page",
+      "path": "#book",
+      "kind": "on-page",
+      "for": [
+        "offer",
+        "service-special",
+        "event"
+      ]
+    },
+    {
+      "id": "test-drive",
+      "label": "Book a test drive, with the car and your dealership filled in",
+      "path": "/test-drive",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "version",
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "offer",
+        "event"
+      ]
+    },
+    {
+      "id": "configure",
+      "label": "Configure the car, with the version filled in",
+      "path": "/configure",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "version",
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "offer"
+      ]
+    },
+    {
+      "id": "stock",
+      "label": "See this car in stock at your dealership",
+      "path": "/stock",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "offer"
+      ]
+    },
+    {
+      "id": "model-page",
+      "label": "The car's model page",
+      "path": "/vehicles/{model}",
+      "kind": "static",
+      "for": [
+        "offer",
+        "event"
+      ]
+    },
+    {
+      "id": "servicing",
+      "label": "Book a service, with your dealership filled in",
+      "path": "/servicing",
+      "kind": "dynamic",
+      "params": [
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "service-special"
+      ]
+    }
+  ],
+  "dealers": [
+    {
+      "id": "northgate",
+      "name": "Northgate Nissan",
+      "market": "uk",
+      "address": "12 High Street, Northgate",
+      "phone": "01234 567890"
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside Nissan",
+      "market": "uk",
+      "address": "4 Mill Lane, Riverside",
+      "phone": "01234 222333"
+    },
+    {
+      "id": "hillcrest",
+      "name": "Hillcrest Nissan",
+      "market": "uk",
+      "address": "88 Ridge Way, Hillcrest",
+      "phone": "01234 444555"
+    }
+  ]
+}

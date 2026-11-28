@@ -1,0 +1,96 @@
+.journey .journey-title {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 5vw, 60px);
+}
+
+.journey .journey-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  border-top: 2px solid var(--text-color);
+  background: var(--light-color);
+}
+
+.journey .journey-facts dt {
+  color: var(--steel-color);
+  font-family: var(--mono-font-family);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+
+.journey .journey-facts dd {
+  margin: 0;
+}
+
+.journey .journey-form {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.journey .journey-field {
+  display: grid;
+  gap: 8px;
+}
+
+.journey .journey-field span,
+.journey legend {
+  color: var(--steel-color);
+  font-family: var(--mono-font-family);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.journey input:not([type='radio']) {
+  padding: 14px;
+  border: 1px solid var(--line-color);
+  border-radius: 2px;
+  background: var(--light-color);
+  font: 400 16px var(--body-font-family);
+}
+
+.journey .journey-versions {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.journey .journey-version {
+  padding: 14px 16px;
+  border: 1px solid var(--line-color);
+  background: var(--light-color);
+  cursor: pointer;
+}
+
+.journey .journey-stock {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey .journey-stock li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line-color);
+}
+
+.journey .journey-note {
+  color: var(--steel-color);
+  font-size: 14px;
+}
+
+.journey button {
+  justify-self: start;
+}
+
+.journey .journey-thanks {
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 300;
+}

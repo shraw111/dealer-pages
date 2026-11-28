@@ -1,0 +1,52 @@
+.offers .offers-heading {
+  margin: 0 0 24px;
+}
+
+.offers .offers-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offers .offers-link {
+  display: grid;
+  gap: 6px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-color);
+  border-top: 2px solid var(--text-color);
+  background: var(--light-color);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.offers .offers-link:hover {
+  border-top-color: var(--brand-color);
+}
+
+.offers .offers-dealer,
+.offers .offers-ends {
+  color: var(--steel-color);
+  font-family: var(--mono-font-family);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.offers .offers-title {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.offers .offers-empty {
+  color: var(--muted-color);
+}
+
+@media (width >= 900px) {
+  .offers .offers-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
