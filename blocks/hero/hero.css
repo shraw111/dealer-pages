@@ -32,6 +32,24 @@
 .hero img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
+}
+
+@media (width >= 900px) {
+  .hero.hero-with-media .hero-cell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+    align-items: center;
+  }
+
+  .hero.hero-with-media picture {
+    margin-top: 0;
+  }
+
+  .hero.hero-with-media img {
+    aspect-ratio: 4 / 3;
+  }
 }

@@ -1,0 +1,41 @@
+.contact .contact-name {
+  margin: 8px 0 24px;
+}
+
+.contact .contact-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 32px;
+  margin: 0 0 28px;
+}
+
+.contact .contact-details dt {
+  color: var(--steel-color);
+  font-family: var(--mono-font-family);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.contact .contact-details dd {
+  margin: 0;
+}
+
+.contact .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+@media (width < 600px) {
+  .contact .contact-details {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .contact .contact-details dd {
+    margin-bottom: 12px;
+  }
+}

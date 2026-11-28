@@ -1,5 +1,5 @@
 {
-  "note": "Illustrative vehicle catalogue for the prototype. In production this comes from the vehicle data feed.",
+  "note": "Illustrative vehicle catalogue for the prototype. Photos are placeholders; real approved photography replaces them.",
   "markets": [
     {
       "id": "uk",
@@ -23,6 +23,23 @@
         "Engage",
         "Evolve",
         "Advance"
+      ],
+      "images": [
+        {
+          "id": "ariya-exterior",
+          "src": "/library/ariya-exterior.jpg",
+          "alt": "Nissan Ariya, exterior (placeholder photo)"
+        },
+        {
+          "id": "ariya-interior",
+          "src": "/library/ariya-interior.jpg",
+          "alt": "Nissan Ariya, interior (placeholder photo)"
+        },
+        {
+          "id": "ariya-road",
+          "src": "/library/ariya-road.jpg",
+          "alt": "Nissan Ariya, on the road (placeholder photo)"
+        }
       ]
     },
     {
@@ -35,6 +52,23 @@
         "Acenta Premium",
         "N-Connecta",
         "Tekna"
+      ],
+      "images": [
+        {
+          "id": "qashqai-exterior",
+          "src": "/library/qashqai-exterior.jpg",
+          "alt": "Nissan Qashqai, exterior (placeholder photo)"
+        },
+        {
+          "id": "qashqai-interior",
+          "src": "/library/qashqai-interior.jpg",
+          "alt": "Nissan Qashqai, interior (placeholder photo)"
+        },
+        {
+          "id": "qashqai-road",
+          "src": "/library/qashqai-road.jpg",
+          "alt": "Nissan Qashqai, on the road (placeholder photo)"
+        }
       ]
     },
     {
@@ -47,6 +81,23 @@
         "Acenta",
         "N-Connecta",
         "Tekna"
+      ],
+      "images": [
+        {
+          "id": "juke-exterior",
+          "src": "/library/juke-exterior.jpg",
+          "alt": "Nissan Juke, exterior (placeholder photo)"
+        },
+        {
+          "id": "juke-interior",
+          "src": "/library/juke-interior.jpg",
+          "alt": "Nissan Juke, interior (placeholder photo)"
+        },
+        {
+          "id": "juke-road",
+          "src": "/library/juke-road.jpg",
+          "alt": "Nissan Juke, on the road (placeholder photo)"
+        }
       ]
     },
     {
@@ -58,6 +109,23 @@
       "versions": [
         "Acenta",
         "N-Connecta"
+      ],
+      "images": [
+        {
+          "id": "leaf-exterior",
+          "src": "/library/leaf-exterior.jpg",
+          "alt": "Nissan Leaf, exterior (placeholder photo)"
+        },
+        {
+          "id": "leaf-interior",
+          "src": "/library/leaf-interior.jpg",
+          "alt": "Nissan Leaf, interior (placeholder photo)"
+        },
+        {
+          "id": "leaf-road",
+          "src": "/library/leaf-road.jpg",
+          "alt": "Nissan Leaf, on the road (placeholder photo)"
+        }
       ]
     },
     {
@@ -69,6 +137,23 @@
       "versions": [
         "N-Connecta",
         "Tekna"
+      ],
+      "images": [
+        {
+          "id": "x-trail-exterior",
+          "src": "/library/x-trail-exterior.jpg",
+          "alt": "Nissan X-Trail, exterior (placeholder photo)"
+        },
+        {
+          "id": "x-trail-interior",
+          "src": "/library/x-trail-interior.jpg",
+          "alt": "Nissan X-Trail, interior (placeholder photo)"
+        },
+        {
+          "id": "x-trail-road",
+          "src": "/library/x-trail-road.jpg",
+          "alt": "Nissan X-Trail, on the road (placeholder photo)"
+        }
       ]
     }
   ],
@@ -159,21 +244,27 @@
       "name": "Northgate Nissan",
       "market": "uk",
       "address": "12 High Street, Northgate",
-      "phone": "01234 567890"
+      "phone": "01234 567890",
+      "hours": "Mon to Sat 9am to 6pm, Sun 10am to 4pm",
+      "email": "sales@northgate-nissan.example"
     },
     {
       "id": "riverside",
       "name": "Riverside Nissan",
       "market": "uk",
       "address": "4 Mill Lane, Riverside",
-      "phone": "01234 222333"
+      "phone": "01234 222333",
+      "hours": "Mon to Fri 8:30am to 6pm, Sat 9am to 5pm",
+      "email": "sales@riverside-nissan.example"
     },
     {
       "id": "hillcrest",
       "name": "Hillcrest Nissan",
       "market": "uk",
       "address": "88 Ridge Way, Hillcrest",
-      "phone": "01234 444555"
+      "phone": "01234 444555",
+      "hours": "Mon to Sun 9am to 5pm",
+      "email": "sales@hillcrest-nissan.example"
     }
   ]
 }
