@@ -15,8 +15,8 @@ function field(name, label, type, autocomplete) {
 
 /**
  * Lead form with explicit consent. Rows: `Heading`, `Button`, `Consent`, and an
- * optional `Send to` (an https URL that accepts a JSON POST). Without `Send to`
- * the form only shows its thank-you message, for previews.
+ * `Send to` (an https URL that accepts a JSON POST). Without it the form says it is
+ * not connected rather than pretending to send.
  * @param {Element} block The lead-form block element
  */
 export default function decorate(block) {
@@ -60,12 +60,16 @@ export default function decorate(block) {
     data.page = window.location.pathname;
     data.consentAt = new Date().toISOString();
     submit.disabled = true;
+    const to = config['send-to'] || '';
+    const allowed = to.startsWith('https://') || /^http:\/\/localhost(:\d+)?\//.test(to);
+    if (!allowed) {
+      error.textContent = 'This form is not connected yet, so your details were not sent. Please call the dealership.';
+      submit.disabled = false;
+      return;
+    }
     try {
-      const to = config['send-to'];
-      if (to && to.startsWith('https://')) {
-        const res = await fetch(to, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      }
+      const res = await fetch(to, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const thanks = document.createElement('p');
       thanks.className = 'lead-form-thanks';
       thanks.textContent = 'Thanks. The dealership will call you within one working day.';
