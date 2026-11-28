@@ -1,5 +1,5 @@
 {
-  "note": "Illustrative vehicle catalogue for the prototype. Photos are placeholders; real approved photography replaces them.",
+  "note": "Illustrative vehicle catalogue for the prototype: prices, locations and photos are examples, not real data.",
   "markets": [
     {
       "id": "uk",
@@ -40,7 +40,12 @@
           "src": "/library/ariya-road.jpg",
           "alt": "Nissan Ariya, on the road (placeholder photo)"
         }
-      ]
+      ],
+      "versionPrices": {
+        "Engage": 39645,
+        "Evolve": 45645,
+        "Advance": 51645
+      }
     },
     {
       "id": "qashqai",
@@ -69,7 +74,12 @@
           "src": "/library/qashqai-road.jpg",
           "alt": "Nissan Qashqai, on the road (placeholder photo)"
         }
-      ]
+      ],
+      "versionPrices": {
+        "Acenta Premium": 30535,
+        "N-Connecta": 33285,
+        "Tekna": 37285
+      }
     },
     {
       "id": "juke",
@@ -98,7 +108,12 @@
           "src": "/library/juke-road.jpg",
           "alt": "Nissan Juke, on the road (placeholder photo)"
         }
-      ]
+      ],
+      "versionPrices": {
+        "Acenta": 22990,
+        "N-Connecta": 24990,
+        "Tekna": 27490
+      }
     },
     {
       "id": "leaf",
@@ -126,7 +141,11 @@
           "src": "/library/leaf-road.jpg",
           "alt": "Nissan Leaf, on the road (placeholder photo)"
         }
-      ]
+      ],
+      "versionPrices": {
+        "Acenta": 28495,
+        "N-Connecta": 31495
+      }
     },
     {
       "id": "x-trail",
@@ -154,7 +173,11 @@
           "src": "/library/x-trail-road.jpg",
           "alt": "Nissan X-Trail, on the road (placeholder photo)"
         }
-      ]
+      ],
+      "versionPrices": {
+        "N-Connecta": 37995,
+        "Tekna": 42995
+      }
     }
   ],
   "destinations": [
@@ -251,6 +274,73 @@
       "for": [
         "service-special"
       ]
+    },
+    {
+      "id": "finance-calculator",
+      "label": "Work out monthly payments, with the car filled in",
+      "path": "/finance-calculator",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "version",
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "offer",
+        "finance",
+        "used-car"
+      ]
+    },
+    {
+      "id": "valuation",
+      "label": "Value my car for part-exchange",
+      "path": "/part-exchange-valuation",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "dealer",
+        "campaign"
+      ],
+      "for": [
+        "part-exchange",
+        "offer",
+        "used-car"
+      ]
+    },
+    {
+      "id": "brochure",
+      "label": "Download the brochure",
+      "path": "/brochure",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "campaign"
+      ],
+      "for": [
+        "offer",
+        "launch",
+        "finance"
+      ]
+    },
+    {
+      "id": "dealer-locator",
+      "label": "Find a dealership",
+      "path": "/dealers",
+      "kind": "dynamic",
+      "params": [
+        "model",
+        "campaign"
+      ],
+      "for": [
+        "offer",
+        "launch",
+        "event",
+        "used-car",
+        "part-exchange",
+        "finance",
+        "service-special"
+      ]
     }
   ],
   "dealers": [
@@ -261,7 +351,9 @@
       "address": "12 High Street, Northgate",
       "phone": "01234 567890",
       "hours": "Mon to Sat 9am to 6pm, Sun 10am to 4pm",
-      "email": "sales@northgate-nissan.example"
+      "email": "sales@northgate-nissan.example",
+      "lat": 52.62,
+      "lon": -1.13
     },
     {
       "id": "riverside",
@@ -270,7 +362,9 @@
       "address": "4 Mill Lane, Riverside",
       "phone": "01234 222333",
       "hours": "Mon to Fri 8:30am to 6pm, Sat 9am to 5pm",
-      "email": "sales@riverside-nissan.example"
+      "email": "sales@riverside-nissan.example",
+      "lat": 52.95,
+      "lon": -1.15
     },
     {
       "id": "hillcrest",
@@ -279,7 +373,9 @@
       "address": "88 Ridge Way, Hillcrest",
       "phone": "01234 444555",
       "hours": "Mon to Sun 9am to 5pm",
-      "email": "sales@hillcrest-nissan.example"
+      "email": "sales@hillcrest-nissan.example",
+      "lat": 52.41,
+      "lon": -1.51
     }
   ]
 }
