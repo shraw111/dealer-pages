@@ -5,7 +5,7 @@
  */
 export default function decorate(block) {
   const cell = block.querySelector(':scope > div > div');
-  const picture = cell?.querySelector('picture');
+  const picture = cell?.querySelector('picture') || cell?.querySelector('img');
   if (!cell || !picture || cell.querySelector('.hero-media')) return;
   const holder = picture.closest('p');
   const mediaEl = holder && holder.textContent.trim() === '' ? holder : picture;
