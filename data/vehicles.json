@@ -41,17 +41,17 @@
         {
           "id": "ariya-exterior",
           "src": "/library/ariya-exterior.jpg",
-          "alt": "Nissan Ariya, exterior (placeholder photo)"
+          "alt": "Nissan Ariya, exterior"
         },
         {
           "id": "ariya-interior",
           "src": "/library/ariya-interior.jpg",
-          "alt": "Nissan Ariya, interior (placeholder photo)"
+          "alt": "Nissan Ariya, interior"
         },
         {
           "id": "ariya-road",
           "src": "/library/ariya-road.jpg",
-          "alt": "Nissan Ariya, on the road (placeholder photo)"
+          "alt": "Nissan Ariya, on the road"
         }
       ],
       "versionPrices": {
@@ -76,17 +76,17 @@
         {
           "id": "qashqai-exterior",
           "src": "/library/qashqai-exterior.jpg",
-          "alt": "Nissan Qashqai, exterior (placeholder photo)"
+          "alt": "Nissan Qashqai, exterior"
         },
         {
           "id": "qashqai-interior",
           "src": "/library/qashqai-interior.jpg",
-          "alt": "Nissan Qashqai, interior (placeholder photo)"
+          "alt": "Nissan Qashqai, interior"
         },
         {
           "id": "qashqai-road",
           "src": "/library/qashqai-road.jpg",
-          "alt": "Nissan Qashqai, on the road (placeholder photo)"
+          "alt": "Nissan Qashqai, on the road"
         }
       ],
       "versionPrices": {
@@ -111,17 +111,17 @@
         {
           "id": "juke-exterior",
           "src": "/library/juke-exterior.jpg",
-          "alt": "Nissan Juke, exterior (placeholder photo)"
+          "alt": "Nissan Juke, exterior"
         },
         {
           "id": "juke-interior",
           "src": "/library/juke-interior.jpg",
-          "alt": "Nissan Juke, interior (placeholder photo)"
+          "alt": "Nissan Juke, interior"
         },
         {
           "id": "juke-road",
           "src": "/library/juke-road.jpg",
-          "alt": "Nissan Juke, on the road (placeholder photo)"
+          "alt": "Nissan Juke, on the road"
         }
       ],
       "versionPrices": {
@@ -145,17 +145,17 @@
         {
           "id": "leaf-exterior",
           "src": "/library/leaf-exterior.jpg",
-          "alt": "Nissan Leaf, exterior (placeholder photo)"
+          "alt": "Nissan Leaf, exterior"
         },
         {
           "id": "leaf-interior",
           "src": "/library/leaf-interior.jpg",
-          "alt": "Nissan Leaf, interior (placeholder photo)"
+          "alt": "Nissan Leaf, interior"
         },
         {
           "id": "leaf-road",
           "src": "/library/leaf-road.jpg",
-          "alt": "Nissan Leaf, on the road (placeholder photo)"
+          "alt": "Nissan Leaf, on the road"
         }
       ],
       "versionPrices": {
@@ -178,17 +178,17 @@
         {
           "id": "x-trail-exterior",
           "src": "/library/x-trail-exterior.jpg",
-          "alt": "Nissan X-Trail, exterior (placeholder photo)"
+          "alt": "Nissan X-Trail, exterior"
         },
         {
           "id": "x-trail-interior",
           "src": "/library/x-trail-interior.jpg",
-          "alt": "Nissan X-Trail, interior (placeholder photo)"
+          "alt": "Nissan X-Trail, interior"
         },
         {
           "id": "x-trail-road",
           "src": "/library/x-trail-road.jpg",
-          "alt": "Nissan X-Trail, on the road (placeholder photo)"
+          "alt": "Nissan X-Trail, on the road"
         }
       ],
       "versionPrices": {
@@ -216,17 +216,17 @@
         {
           "id": "ariya-exterior",
           "src": "/library/ariya-exterior.jpg",
-          "alt": "日産 アリア（サンプル写真）"
+          "alt": "日産 アリア、外観"
         },
         {
           "id": "ariya-interior",
           "src": "/library/ariya-interior.jpg",
-          "alt": "日産 アリア（サンプル写真）"
+          "alt": "日産 アリア、内装"
         },
         {
           "id": "ariya-road",
           "src": "/library/ariya-road.jpg",
-          "alt": "日産 アリア（サンプル写真）"
+          "alt": "日産 アリア、走行イメージ"
         }
       ]
     },
@@ -352,17 +352,17 @@
         {
           "id": "x-trail-exterior",
           "src": "/library/x-trail-exterior.jpg",
-          "alt": "日産 エクストレイル（サンプル写真）"
+          "alt": "日産 エクストレイル、外観"
         },
         {
           "id": "x-trail-interior",
           "src": "/library/x-trail-interior.jpg",
-          "alt": "日産 エクストレイル（サンプル写真）"
+          "alt": "日産 エクストレイル、内装"
         },
         {
           "id": "x-trail-road",
           "src": "/library/x-trail-road.jpg",
-          "alt": "日産 エクストレイル（サンプル写真）"
+          "alt": "日産 エクストレイル、走行イメージ"
         }
       ]
     }
