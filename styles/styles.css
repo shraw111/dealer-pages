@@ -11,30 +11,35 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* colors: ink on cool grey, red only as an accent */
+  --background-color: #f4f5f6;
+  --light-color: #fff;
+  --dark-color: #14181c;
+  --text-color: #14181c;
+  --muted-color: #3b434b;
+  --steel-color: #69727b;
+  --line-color: #14181c1f;
+  --brand-color: #c3002f;
+  --link-color: #14181c;
+  --link-hover-color: #c3002f;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: inter, inter-fallback, sans-serif;
+  --heading-font-family: archivo, archivo-fallback, sans-serif;
+  --mono-font-family: plex-mono, ui-monospace, monospace;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 19px;
+  --body-font-size-s: 17px;
+  --body-font-size-xs: 14px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 44px;
+  --heading-font-size-xl: 34px;
+  --heading-font-size-l: 28px;
+  --heading-font-size-m: 22px;
+  --heading-font-size-s: 19px;
+  --heading-font-size-xs: 17px;
 
   /* nav height */
   --nav-height: 64px;
@@ -42,14 +47,14 @@
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: archivo-fallback;
+  size-adjust: 98%;
   src: local('Arial');
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
+  font-family: inter-fallback;
+  size-adjust: 107%;
   src: local('Arial');
 }
 
@@ -58,12 +63,12 @@
     /* body sizes */
     --body-font-size-m: 18px;
     --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
+    --body-font-size-xs: 13px;
 
     /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
+    --heading-font-size-xxl: 76px;
+    --heading-font-size-xl: 44px;
+    --heading-font-size-l: 30px;
     --heading-font-size-m: 22px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
@@ -107,8 +112,9 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   scroll-margin: 40px;
 }
 
@@ -165,6 +171,21 @@ a:hover {
   text-decoration: underline;
 }
 
+:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* small mono label */
+.eyebrow {
+  font-family: var(--mono-font-family);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel-color);
+}
+
 /* buttons */
 p.button-wrapper {
   margin: 12px 0;
@@ -179,11 +200,14 @@ button.button {
   max-width: 100%;
   margin: 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
+  border-radius: 2px;
+  padding: 16px 32px;
+  font-family: var(--mono-font-family);
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.25;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
@@ -208,8 +232,8 @@ a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
+  border-color: var(--brand-color);
+  background-color: var(--brand-color);
   color: var(--light-color);
 }
 
@@ -254,17 +278,17 @@ button.button.secondary:disabled:focus-visible {
 /* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--brand-color);
+  background-color: var(--brand-color);
+  color: var(--light-color);
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+  border-color: #8f0022;
+  background-color: #8f0022;
 }
 
 a.button.accent[aria-disabled="true"],
@@ -297,13 +321,20 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: 88px 0;
+  border-top: 1px solid var(--line-color);
 }
 
 main > .section > div {
   max-width: 1200px;
   margin: auto;
   padding: 0 24px;
+}
+
+/* the page-metadata section is empty once the pipeline turns it into meta tags */
+main > .section:not(:has(*)) {
+  display: none;
 }
 
 main > .section:first-of-type {
@@ -320,6 +351,28 @@ main > .section:first-of-type {
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
+}
+
+main .section.dark {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  border-top-color: #fff2;
+}
+
+main .section.dark a:any-link { color: var(--light-color); }
+
+main .section.dark a.button.primary {
+  border-color: var(--light-color);
+  background-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+main .section.dark a.button.primary:hover {
+  border-color: var(--brand-color);
+  background-color: var(--brand-color);
+  color: var(--light-color);
+}
+
+@media (width < 900px) {
+  main > .section { padding: 56px 0; }
 }

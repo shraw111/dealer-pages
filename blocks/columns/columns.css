@@ -1,6 +1,7 @@
 .columns > div {
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--text-color);
 }
 
 .columns img {
@@ -9,6 +10,17 @@
 
 .columns > div > div {
   order: 1;
+  padding: 24px 0 8px;
+  color: var(--muted-color);
+  font-size: 17px;
+}
+
+.columns h3 {
+  margin: 0 0 8px;
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .columns > div > .columns-img-col {
@@ -21,13 +33,19 @@
 
 @media (width >= 900px) {
   .columns > div {
-    align-items: center;
+    align-items: stretch;
     flex-direction: unset;
-    gap: 24px;
+    gap: 32px;
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+    padding-right: 32px;
+    border-right: 1px solid var(--line-color);
+  }
+
+  .columns > div > div:last-child {
+    border-right: 0;
   }
 }

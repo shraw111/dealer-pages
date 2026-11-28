@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +144,31 @@ function decorateButtons(main) {
 }
 
 /**
+ * Replaces the page with an "ended" notice once its `expires` metadata date has passed.
+ * The publish service also unpublishes the page on that date; this covers the gap
+ * between the date and the unpublish run.
+ * @param {Element} main The main element
+ * @param {number} now The current time in milliseconds
+ * @returns {boolean} Whether the page has ended
+ */
+export function applyExpiry(main, now = Date.now()) {
+  const expires = Date.parse(getMetadata('expires'));
+  if (Number.isNaN(expires) || now < expires) return false;
+  const phone = getMetadata('dealer-phone');
+  const section = document.createElement('div');
+  const h1 = document.createElement('h1');
+  h1.textContent = 'This offer has ended';
+  const p = document.createElement('p');
+  p.textContent = phone
+    ? `Call ${phone} to hear about current offers.`
+    : 'Contact the dealership to hear about current offers.';
+  section.append(h1, p);
+  main.replaceChildren(section);
+  document.body.classList.add('ended');
+  return true;
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -164,6 +190,7 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    applyExpiry(main);
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);

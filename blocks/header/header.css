@@ -138,9 +138,17 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 header .nav-brand {
   grid-area: brand;
   flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
+  font-family: var(--mono-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header .nav-brand a:any-link {
+  color: var(--text-color);
 }
 
 header nav .nav-brand img {
@@ -270,4 +278,15 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+  color: var(--steel-color);
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (width < 900px) {
+  header nav .nav-tools {
+    max-width: 18ch;
+    font-size: 12px;
+    line-height: 1.3;
+  }
 }

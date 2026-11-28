@@ -1,0 +1,83 @@
+import { readBlockConfig } from '../../scripts/aem.js';
+
+function field(name, label, type, autocomplete) {
+  const wrap = document.createElement('label');
+  wrap.className = 'lead-form-field';
+  const text = document.createElement('span');
+  text.textContent = label;
+  const input = document.createElement('input');
+  Object.assign(input, {
+    name, type, autocomplete, required: true,
+  });
+  wrap.append(text, input);
+  return wrap;
+}
+
+/**
+ * Lead form with explicit consent. Rows: `Heading`, `Button`, `Consent`, and an
+ * optional `Send to` (an https URL that accepts a JSON POST). Without `Send to`
+ * the form only shows its thank-you message, for previews.
+ * @param {Element} block The lead-form block element
+ */
+export default function decorate(block) {
+  if (!document.getElementById('book')) block.id = 'book';
+  const config = readBlockConfig(block);
+  const heading = document.createElement('h2');
+  heading.textContent = config.heading || 'Book a test drive';
+
+  const form = document.createElement('form');
+  form.noValidate = false;
+  const consentLabel = document.createElement('label');
+  consentLabel.className = 'lead-form-consent';
+  const consent = document.createElement('input');
+  Object.assign(consent, { type: 'checkbox', name: 'consent', required: true });
+  consentLabel.append(consent, document.createTextNode(` ${config.consent || 'I agree to be contacted about this.'}`));
+  const error = document.createElement('p');
+  error.className = 'lead-form-error';
+  error.setAttribute('role', 'alert');
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.className = 'button primary';
+  submit.textContent = config.button || 'Request a call back';
+  form.append(
+    field('name', 'Name', 'text', 'name'),
+    field('phone', 'Phone', 'tel', 'tel'),
+    field('email', 'Email', 'email', 'email'),
+    consentLabel,
+    error,
+    submit,
+  );
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.textContent = '';
+    if (!consent.checked) {
+      error.textContent = 'Tick the box so the dealership can contact you.';
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    data.consent = true;
+    data.page = window.location.pathname;
+    data.consentAt = new Date().toISOString();
+    submit.disabled = true;
+    try {
+      const to = config['send-to'];
+      if (to && to.startsWith('https://')) {
+        const res = await fetch(to, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      }
+      const thanks = document.createElement('p');
+      thanks.className = 'lead-form-thanks';
+      thanks.textContent = 'Thanks. The dealership will call you within one working day.';
+      form.replaceWith(thanks);
+    } catch {
+      error.textContent = 'That didn’t send. Check your connection and try again.';
+      submit.disabled = false;
+    }
+  });
+
+  const intro = document.createElement('div');
+  intro.className = 'lead-form-intro';
+  intro.append(heading);
+  block.replaceChildren(intro, form);
+}

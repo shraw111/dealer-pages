@@ -1,0 +1,33 @@
+.faq .faq-item {
+  border-top: 1px solid var(--line-color);
+  padding: 20px 0;
+}
+
+.faq .faq-item:last-child {
+  border-bottom: 1px solid var(--line-color);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 500;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary .faq-question {
+  display: inline;
+}
+
+.faq summary .faq-question p {
+  display: inline;
+  margin: 0;
+}
+
+.faq .faq-answer {
+  max-width: 58ch;
+  color: var(--muted-color);
+}

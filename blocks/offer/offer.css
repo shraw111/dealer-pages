@@ -1,0 +1,39 @@
+main .section.offer-container {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  border-top-color: #fff2;
+}
+
+.offer .offer-headline h2,
+.offer .offer-headline p {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: clamp(30px, 4.6vw, 60px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.offer .offer-detail p {
+  max-width: 52ch;
+  margin: 16px 0 0;
+  color: #ffffffb3;
+  font-size: 15px;
+}
+
+.offer .offer-detail p.button-wrapper {
+  margin-top: 32px;
+}
+
+.offer a.button:any-link {
+  border-color: #fff9;
+  background: transparent;
+  color: var(--light-color);
+}
+
+.offer a.button:hover {
+  border-color: var(--light-color);
+  background: var(--light-color);
+  color: var(--dark-color);
+}
