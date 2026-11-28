@@ -251,17 +251,17 @@
         {
           "id": "jp-sakura-exterior",
           "src": "/library/jp-sakura-exterior.jpg",
-          "alt": "日産 サクラ（サンプル写真）"
+          "alt": "日産 サクラ（ソルベブルー）"
         },
         {
           "id": "jp-sakura-interior",
           "src": "/library/jp-sakura-interior.jpg",
-          "alt": "日産 サクラ（サンプル写真）"
+          "alt": "日産 サクラ（ホワイトパール）"
         },
         {
           "id": "jp-sakura-road",
           "src": "/library/jp-sakura-road.jpg",
-          "alt": "日産 サクラ（サンプル写真）"
+          "alt": "日産 サクラ（チェリーブロッサム）"
         }
       ]
     },
@@ -284,17 +284,17 @@
         {
           "id": "jp-note-exterior",
           "src": "/library/jp-note-exterior.jpg",
-          "alt": "日産 ノート（サンプル写真）"
+          "alt": "日産 ノート"
         },
         {
           "id": "jp-note-interior",
           "src": "/library/jp-note-interior.jpg",
-          "alt": "日産 ノート（サンプル写真）"
+          "alt": "日産 ノート オーラ NISMO（参考）"
         },
         {
           "id": "jp-note-road",
           "src": "/library/jp-note-road.jpg",
-          "alt": "日産 ノート（サンプル写真）"
+          "alt": "日産 ノート"
         }
       ]
     },
@@ -317,17 +317,17 @@
         {
           "id": "jp-serena-exterior",
           "src": "/library/jp-serena-exterior.jpg",
-          "alt": "日産 セレナ（サンプル写真）"
+          "alt": "日産 セレナ"
         },
         {
           "id": "jp-serena-interior",
           "src": "/library/jp-serena-interior.jpg",
-          "alt": "日産 セレナ（サンプル写真）"
+          "alt": "日産 セレナ"
         },
         {
           "id": "jp-serena-road",
           "src": "/library/jp-serena-road.jpg",
-          "alt": "日産 セレナ（サンプル写真）"
+          "alt": "日産 セレナ"
         }
       ]
     },
