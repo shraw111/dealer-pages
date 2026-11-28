@@ -166,7 +166,11 @@
       "for": [
         "offer",
         "service-special",
-        "event"
+        "event",
+        "used-car",
+        "part-exchange",
+        "launch",
+        "finance"
       ]
     },
     {
@@ -182,7 +186,10 @@
       ],
       "for": [
         "offer",
-        "event"
+        "event",
+        "launch",
+        "finance",
+        "used-car"
       ]
     },
     {
@@ -197,7 +204,9 @@
         "campaign"
       ],
       "for": [
-        "offer"
+        "offer",
+        "launch",
+        "finance"
       ]
     },
     {
@@ -211,7 +220,10 @@
         "campaign"
       ],
       "for": [
-        "offer"
+        "offer",
+        "used-car",
+        "finance",
+        "part-exchange"
       ]
     },
     {
@@ -221,7 +233,10 @@
       "kind": "static",
       "for": [
         "offer",
-        "event"
+        "event",
+        "launch",
+        "finance",
+        "part-exchange"
       ]
     },
     {
