@@ -17,6 +17,7 @@ const JA = {
   Brochure: 'カタログ',
   'Find a dealership': '販売店を探す',
   Continue: '次へ',
+  Explore: '詳しく見る',
   Car: '車種',
   Dealership: '販売店',
   'Your name': 'お名前',
