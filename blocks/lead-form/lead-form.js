@@ -1,10 +1,11 @@
 import { readBlockConfig } from '../../scripts/aem.js';
+import { t } from '../../scripts/i18n.js';
 
 function field(name, label, type, autocomplete) {
   const wrap = document.createElement('label');
   wrap.className = 'lead-form-field';
   const text = document.createElement('span');
-  text.textContent = label;
+  text.textContent = t(label);
   const input = document.createElement('input');
   Object.assign(input, {
     name, type, autocomplete, required: true,
@@ -23,7 +24,7 @@ export default function decorate(block) {
   if (!document.getElementById('book')) block.id = 'book';
   const config = readBlockConfig(block);
   const heading = document.createElement('h2');
-  heading.textContent = config.heading || 'Book a test drive';
+  heading.textContent = config.heading || t('Book a test drive');
 
   const form = document.createElement('form');
   form.noValidate = false;
@@ -31,14 +32,14 @@ export default function decorate(block) {
   consentLabel.className = 'lead-form-consent';
   const consent = document.createElement('input');
   Object.assign(consent, { type: 'checkbox', name: 'consent', required: true });
-  consentLabel.append(consent, document.createTextNode(` ${config.consent || 'I agree to be contacted about this.'}`));
+  consentLabel.append(consent, document.createTextNode(` ${config.consent || t('I agree to be contacted about this.')}`));
   const error = document.createElement('p');
   error.className = 'lead-form-error';
   error.setAttribute('role', 'alert');
   const submit = document.createElement('button');
   submit.type = 'submit';
   submit.className = 'button primary';
-  submit.textContent = config.button || 'Request a call back';
+  submit.textContent = config.button || t('Request a call back');
   form.append(
     field('name', 'Name', 'text', 'name'),
     field('phone', 'Phone', 'tel', 'tel'),
@@ -52,7 +53,7 @@ export default function decorate(block) {
     e.preventDefault();
     error.textContent = '';
     if (!consent.checked) {
-      error.textContent = 'Tick the box so the dealership can contact you.';
+      error.textContent = t('Tick the box so the dealership can contact you.');
       return;
     }
     const data = Object.fromEntries(new FormData(form));
@@ -63,7 +64,7 @@ export default function decorate(block) {
     const to = config['send-to'] || '';
     const allowed = to.startsWith('https://') || /^http:\/\/localhost(:\d+)?\//.test(to);
     if (!allowed) {
-      error.textContent = 'This form is not connected yet, so your details were not sent. Please call the dealership.';
+      error.textContent = t('This form is not connected yet, so your details were not sent. Please call the dealership.');
       submit.disabled = false;
       return;
     }
@@ -72,10 +73,10 @@ export default function decorate(block) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const thanks = document.createElement('p');
       thanks.className = 'lead-form-thanks';
-      thanks.textContent = 'Thanks. The dealership will call you within one working day.';
+      thanks.textContent = t('Thanks. The dealership will call you within one working day.');
       form.replaceWith(thanks);
     } catch {
-      error.textContent = 'That didn’t send. Check your connection and try again.';
+      error.textContent = t('That didn’t send. Check your connection and try again.');
       submit.disabled = false;
     }
   });

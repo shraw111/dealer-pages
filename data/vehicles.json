@@ -9,6 +9,19 @@
         "northgate",
         "riverside",
         "hillcrest"
+      ],
+      "language": "en",
+      "currency": "GBP"
+    },
+    {
+      "id": "jp",
+      "name": "日産（日本）",
+      "language": "ja",
+      "currency": "JPY",
+      "maxDealerDiscount": 200000,
+      "dealers": [
+        "aoba",
+        "sakuramachi"
       ]
     }
   ],
@@ -45,7 +58,8 @@
         "Engage": 39645,
         "Evolve": 45645,
         "Advance": 51645
-      }
+      },
+      "market": "uk"
     },
     {
       "id": "qashqai",
@@ -79,7 +93,8 @@
         "Acenta Premium": 30535,
         "N-Connecta": 33285,
         "Tekna": 37285
-      }
+      },
+      "market": "uk"
     },
     {
       "id": "juke",
@@ -113,7 +128,8 @@
         "Acenta": 22990,
         "N-Connecta": 24990,
         "Tekna": 27490
-      }
+      },
+      "market": "uk"
     },
     {
       "id": "leaf",
@@ -145,7 +161,8 @@
       "versionPrices": {
         "Acenta": 28495,
         "N-Connecta": 31495
-      }
+      },
+      "market": "uk"
     },
     {
       "id": "x-trail",
@@ -177,7 +194,177 @@
       "versionPrices": {
         "N-Connecta": 37995,
         "Tekna": 42995
-      }
+      },
+      "market": "uk"
+    },
+    {
+      "id": "jp-ariya",
+      "market": "jp",
+      "name": "日産 アリア",
+      "short": "アリア",
+      "page": "/jp/vehicles/ariya",
+      "fromPrice": 6597000,
+      "versions": [
+        "B6",
+        "B9"
+      ],
+      "versionPrices": {
+        "B6": 6597000,
+        "B9": 7400000
+      },
+      "images": [
+        {
+          "id": "ariya-exterior",
+          "src": "/library/ariya-exterior.jpg",
+          "alt": "日産 アリア（サンプル写真）"
+        },
+        {
+          "id": "ariya-interior",
+          "src": "/library/ariya-interior.jpg",
+          "alt": "日産 アリア（サンプル写真）"
+        },
+        {
+          "id": "ariya-road",
+          "src": "/library/ariya-road.jpg",
+          "alt": "日産 アリア（サンプル写真）"
+        }
+      ]
+    },
+    {
+      "id": "jp-sakura",
+      "market": "jp",
+      "name": "日産 サクラ",
+      "short": "サクラ",
+      "page": "/jp/vehicles/sakura",
+      "fromPrice": 2599300,
+      "versions": [
+        "S",
+        "X",
+        "G"
+      ],
+      "versionPrices": {
+        "S": 2599300,
+        "X": 2999700,
+        "G": 3082200
+      },
+      "images": [
+        {
+          "id": "jp-sakura-exterior",
+          "src": "/library/jp-sakura-exterior.jpg",
+          "alt": "日産 サクラ（サンプル写真）"
+        },
+        {
+          "id": "jp-sakura-interior",
+          "src": "/library/jp-sakura-interior.jpg",
+          "alt": "日産 サクラ（サンプル写真）"
+        },
+        {
+          "id": "jp-sakura-road",
+          "src": "/library/jp-sakura-road.jpg",
+          "alt": "日産 サクラ（サンプル写真）"
+        }
+      ]
+    },
+    {
+      "id": "jp-note",
+      "market": "jp",
+      "name": "日産 ノート",
+      "short": "ノート",
+      "page": "/jp/vehicles/note",
+      "fromPrice": 2299000,
+      "versions": [
+        "S",
+        "X"
+      ],
+      "versionPrices": {
+        "S": 2299000,
+        "X": 2399100
+      },
+      "images": [
+        {
+          "id": "jp-note-exterior",
+          "src": "/library/jp-note-exterior.jpg",
+          "alt": "日産 ノート（サンプル写真）"
+        },
+        {
+          "id": "jp-note-interior",
+          "src": "/library/jp-note-interior.jpg",
+          "alt": "日産 ノート（サンプル写真）"
+        },
+        {
+          "id": "jp-note-road",
+          "src": "/library/jp-note-road.jpg",
+          "alt": "日産 ノート（サンプル写真）"
+        }
+      ]
+    },
+    {
+      "id": "jp-serena",
+      "market": "jp",
+      "name": "日産 セレナ",
+      "short": "セレナ",
+      "page": "/jp/vehicles/serena",
+      "fromPrice": 2768700,
+      "versions": [
+        "X",
+        "ハイウェイスター"
+      ],
+      "versionPrices": {
+        "X": 2768700,
+        "ハイウェイスター": 3398800
+      },
+      "images": [
+        {
+          "id": "jp-serena-exterior",
+          "src": "/library/jp-serena-exterior.jpg",
+          "alt": "日産 セレナ（サンプル写真）"
+        },
+        {
+          "id": "jp-serena-interior",
+          "src": "/library/jp-serena-interior.jpg",
+          "alt": "日産 セレナ（サンプル写真）"
+        },
+        {
+          "id": "jp-serena-road",
+          "src": "/library/jp-serena-road.jpg",
+          "alt": "日産 セレナ（サンプル写真）"
+        }
+      ]
+    },
+    {
+      "id": "jp-x-trail",
+      "market": "jp",
+      "name": "日産 エクストレイル",
+      "short": "エクストレイル",
+      "page": "/jp/vehicles/x-trail",
+      "fromPrice": 3799400,
+      "versions": [
+        "S",
+        "X",
+        "G"
+      ],
+      "versionPrices": {
+        "S": 3799400,
+        "X": 4199600,
+        "G": 4499500
+      },
+      "images": [
+        {
+          "id": "x-trail-exterior",
+          "src": "/library/x-trail-exterior.jpg",
+          "alt": "日産 エクストレイル（サンプル写真）"
+        },
+        {
+          "id": "x-trail-interior",
+          "src": "/library/x-trail-interior.jpg",
+          "alt": "日産 エクストレイル（サンプル写真）"
+        },
+        {
+          "id": "x-trail-road",
+          "src": "/library/x-trail-road.jpg",
+          "alt": "日産 エクストレイル（サンプル写真）"
+        }
+      ]
     }
   ],
   "destinations": [
@@ -194,7 +381,8 @@
         "part-exchange",
         "launch",
         "finance"
-      ]
+      ],
+      "jp": true
     },
     {
       "id": "test-drive",
@@ -213,7 +401,11 @@
         "launch",
         "finance",
         "used-car"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/test-drive"
+      }
     },
     {
       "id": "configure",
@@ -230,7 +422,11 @@
         "offer",
         "launch",
         "finance"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/configure"
+      }
     },
     {
       "id": "stock",
@@ -247,7 +443,11 @@
         "used-car",
         "finance",
         "part-exchange"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/stock"
+      }
     },
     {
       "id": "model-page",
@@ -260,7 +460,11 @@
         "launch",
         "finance",
         "part-exchange"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/vehicles/{model}"
+      }
     },
     {
       "id": "servicing",
@@ -273,7 +477,11 @@
       ],
       "for": [
         "service-special"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/servicing"
+      }
     },
     {
       "id": "finance-calculator",
@@ -290,7 +498,11 @@
         "offer",
         "finance",
         "used-car"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/finance-calculator"
+      }
     },
     {
       "id": "valuation",
@@ -306,7 +518,11 @@
         "part-exchange",
         "offer",
         "used-car"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/part-exchange-valuation"
+      }
     },
     {
       "id": "brochure",
@@ -321,7 +537,11 @@
         "offer",
         "launch",
         "finance"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/brochure"
+      }
     },
     {
       "id": "dealer-locator",
@@ -340,7 +560,11 @@
         "part-exchange",
         "finance",
         "service-special"
-      ]
+      ],
+      "jp": true,
+      "paths": {
+        "jp": "/jp/dealers"
+      }
     }
   ],
   "dealers": [
@@ -376,6 +600,28 @@
       "email": "sales@hillcrest-nissan.example",
       "lat": 52.41,
       "lon": -1.51
+    },
+    {
+      "id": "aoba",
+      "name": "サンプル日産 青葉台店",
+      "market": "jp",
+      "address": "神奈川県横浜市青葉区（サンプル住所）",
+      "phone": "045-000-0000",
+      "hours": "10:00〜18:00（水曜定休）",
+      "email": "sales@aoba-nissan.example",
+      "lat": 35.542,
+      "lon": 139.517
+    },
+    {
+      "id": "sakuramachi",
+      "name": "サンプル日産 桜町店",
+      "market": "jp",
+      "address": "東京都世田谷区（サンプル住所）",
+      "phone": "03-0000-0000",
+      "hours": "10:00〜19:00（火曜定休）",
+      "email": "sales@sakuramachi-nissan.example",
+      "lat": 35.643,
+      "lon": 139.653
     }
   ]
 }

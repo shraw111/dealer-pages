@@ -12,6 +12,7 @@ import {
   buildBlock,
   getMetadata,
 } from './aem.js';
+import { lang, t, tf } from './i18n.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -157,11 +158,11 @@ export function applyExpiry(main, now = Date.now()) {
   const phone = getMetadata('dealer-phone');
   const section = document.createElement('div');
   const h1 = document.createElement('h1');
-  h1.textContent = 'This offer has ended';
+  h1.textContent = t('This offer has ended');
   const p = document.createElement('p');
   p.textContent = phone
-    ? `Call ${phone} to hear about current offers.`
-    : 'Contact the dealership to hear about current offers.';
+    ? tf.callAbout(phone)
+    : t('Contact the dealership to hear about current offers.');
   section.append(h1, p);
   main.replaceChildren(section);
   document.body.classList.add('ended');
@@ -186,7 +187,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = lang();
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

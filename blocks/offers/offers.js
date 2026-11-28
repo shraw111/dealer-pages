@@ -1,4 +1,5 @@
 import { readBlockConfig } from '../../scripts/aem.js';
+import { t, tf } from '../../scripts/i18n.js';
 import {
   distanceKm, formatDate, getCampaigns, getCatalog, preferredDealer, rememberDealer,
 } from '../../scripts/catalog.js';
@@ -31,7 +32,7 @@ export default async function decorate(block) {
   let origin = null;
 
   const heading = el('h2', 'offers-heading', config.heading
-    || (onlyDealer ? 'More offers from this dealership' : `Offers on the ${model?.short ?? 'car'} near you`));
+    || (onlyDealer ? t('More offers from this dealership') : tf.offersOn(model?.short ?? tf.car())));
   const list = el('ul', 'offers-list');
   const out = [heading];
 
@@ -39,10 +40,10 @@ export default async function decorate(block) {
     const bar = el('div', 'offers-picker');
     const label = el('label', 'offers-picker-label');
     const select = el('select');
-    select.append(Object.assign(el('option', '', 'Any dealership'), { value: '' }));
+    select.append(Object.assign(el('option', '', t('Any dealership')), { value: '' }));
     dealers.forEach((d) => select.append(Object.assign(el('option', '', d.name), { value: d.id, selected: d.id === preferred })));
-    label.append(el('span', '', 'Show offers near'), select);
-    const locate = el('button', 'button secondary', 'Use my location');
+    label.append(el('span', '', t('Show offers near')), select);
+    const locate = el('button', 'button secondary', t('Use my location'));
     locate.type = 'button';
     bar.append(label, locate);
     out.push(bar);
@@ -60,7 +61,7 @@ export default async function decorate(block) {
         locate.disabled = false;
         // eslint-disable-next-line no-use-before-define
         render();
-      }, () => { locate.disabled = false; locate.textContent = 'Location not available'; });
+      }, () => { locate.disabled = false; locate.textContent = t('Location not available'); });
     });
   }
   out.push(list);
@@ -87,11 +88,11 @@ export default async function decorate(block) {
       a.href = `${c.path}?utm_source=dealer-pages&utm_medium=offers-list&utm_campaign=${encodeURIComponent(c.path.split('/').pop())}`;
       const dist = origin && dealers.find((x) => x.id === c.dealer);
       a.append(el('span', 'offers-dealer', `${c.dealerName}${dist ? ` · ${Math.round(distanceKm(origin, dist))} km` : ''}`), el('strong', 'offers-title', c.title));
-      if (c.endsAt) a.append(el('span', 'offers-ends', `Ends ${formatDate(c.endsAt)}`));
+      if (c.endsAt) a.append(el('span', 'offers-ends', tf.ends(formatDate(c.endsAt))));
       li.append(a);
       list.append(li);
     });
-    if (!items.length) list.append(el('li', 'offers-empty', onlyDealer ? 'No other offers right now.' : `No dealer offers on the ${model?.short ?? 'car'} right now.`));
+    if (!items.length) list.append(el('li', 'offers-empty', onlyDealer ? t('No other offers right now.') : tf.noOffersOn(model?.short ?? tf.car())));
   }
   render();
   block.replaceChildren(...out);

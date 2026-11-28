@@ -376,3 +376,12 @@ main .section.dark a.button.primary:hover {
 @media (width < 900px) {
   main > .section { padding: 56px 0; }
 }
+
+/* Japanese pages: system Japanese fonts, looser line height, no letter-spacing tricks */
+:lang(ja) {
+  --body-font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", meiryo, inter, sans-serif;
+  --heading-font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", meiryo, archivo, sans-serif;
+}
+
+:lang(ja) body { line-height: 1.8; word-break: normal; line-break: strict; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { letter-spacing: 0; line-height: 1.4; }

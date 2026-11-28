@@ -1,3 +1,5 @@
+import { lang, market } from './i18n.js';
+
 /** Shared, cached access to the vehicle catalogue and the published campaign list. */
 const cache = {};
 async function getJSON(path) {
@@ -7,17 +9,31 @@ async function getJSON(path) {
   return cache[path];
 }
 
-export const getCatalog = () => getJSON('/data/vehicles.json');
+/** The catalogue for this page's market: its models and dealers only. */
+export async function getCatalog() {
+  const all = await getJSON('/data/vehicles.json');
+  if (!all) return null;
+  const m = market();
+  const mine = (x) => (x.market || 'uk') === m;
+  return { ...all, models: all.models.filter(mine), dealers: all.dealers.filter(mine) };
+}
 
 /** Live campaigns: published, not ended. */
 export async function getCampaigns() {
   const sheet = await getJSON('/campaigns.json');
   const now = Date.now();
-  return (sheet?.data ?? []).filter((c) => !c.endsAt || Date.parse(c.endsAt) > now);
+  const m = market();
+  return (sheet?.data ?? [])
+    .filter((c) => !c.endsAt || Date.parse(c.endsAt) > now)
+    .filter((c) => (c.market || 'uk') === m);
 }
 
-export const formatDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-export const money = (n) => `£${Number(n).toLocaleString('en-GB')}`;
+export const formatDate = (iso) => (lang() === 'ja'
+  ? new Date(iso).toLocaleDateString('ja-JP', { month: 'long', day: 'numeric', weekday: 'short' })
+  : new Date(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }));
+export const money = (n) => (market() === 'jp'
+  ? `${Number(n).toLocaleString('ja-JP')}円`
+  : `£${Number(n).toLocaleString('en-GB')}`);
 
 /** Distance in km between two points (haversine). */
 export function distanceKm(a, b) {

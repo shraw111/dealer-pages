@@ -1,5 +1,8 @@
 import { readBlockConfig } from '../../scripts/aem.js';
 import {
+  lang, market, t, tf,
+} from '../../scripts/i18n.js';
+import {
   distanceKm, getCatalog, money, sendEnquiry, tracking,
 } from '../../scripts/catalog.js';
 
@@ -27,7 +30,7 @@ function field(name, label, value, type = 'text', required = false) {
   Object.assign(input, {
     name, type, value: value || '', required,
   });
-  wrap.append(el('span', '', label), input);
+  wrap.append(el('span', '', t(label)), input);
   return wrap;
 }
 
@@ -47,16 +50,16 @@ function enquiryForm({
   const consent = el('label', 'journey-consent');
   const tick = el('input');
   Object.assign(tick, { type: 'checkbox', name: 'consent', required: true });
-  consent.append(tick, document.createTextNode(' I agree to be contacted about this.'));
+  consent.append(tick, document.createTextNode(` ${t('I agree to be contacted about this.')}`));
   const error = el('p', 'journey-error');
   error.setAttribute('role', 'alert');
-  const submit = el('button', 'button primary', button);
+  const submit = el('button', 'button primary', t(button));
   submit.type = 'submit';
   form.append(consent, error, submit);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     error.textContent = '';
-    if (!tick.checked) { error.textContent = 'Tick the box so the dealership can contact you.'; return; }
+    if (!tick.checked) { error.textContent = t('Tick the box so the dealership can contact you.'); return; }
     const data = Object.fromEntries(new FormData(form));
     Object.assign(data, tracking(), {
       consent: true,
@@ -71,14 +74,14 @@ function enquiryForm({
     try {
       const result = await sendEnquiry(sendTo, data);
       if (result === 'sent') {
-        form.replaceWith(el('p', 'journey-thanks', 'Thanks. The dealership will call you to confirm.'));
+        form.replaceWith(el('p', 'journey-thanks', t('Thanks. The dealership will call you to confirm.')));
         return;
       }
       error.textContent = result === 'not-connected'
-        ? 'This form is not connected yet, so your details were not sent. Please call the dealership.'
-        : 'That didn’t send. Try again in a moment.';
+        ? t('This form is not connected yet, so your details were not sent. Please call the dealership.')
+        : t('That didn’t send. Try again in a moment.');
     } catch {
-      error.textContent = 'That didn’t send. Check your connection and try again.';
+      error.textContent = t('That didn’t send. Check your connection and try again.');
     }
     submit.disabled = false;
   });
@@ -107,17 +110,17 @@ export default async function decorate(block) {
   const dealer = catalog?.dealers.find((d) => d.id === q.get('dealer'));
   const version = model?.versions.find((v) => v === q.get('version'));
 
-  const out = [el('h1', 'journey-title', TITLES[step] || 'Continue')];
+  const out = [el('h1', 'journey-title', t(TITLES[step] || 'Continue'))];
   const facts = el('dl', 'journey-facts');
-  const fact = (k, v) => { if (v) facts.append(el('dt', '', k), el('dd', '', v)); };
+  const fact = (k, v) => { if (v) facts.append(el('dt', '', t(k)), el('dd', '', v)); };
   fact('Car', model ? `${model.name}${version ? ` ${version}` : ''}` : '');
-  fact('Dealership', dealer ? `${dealer.name}, ${dealer.address}` : '');
+  fact('Dealership', dealer ? `${dealer.name}${lang() === 'ja' ? '　' : ', '}${dealer.address}` : '');
   fact('From offer', q.get('campaign') ? q.get('campaign').replace(/-/g, ' ') : '');
   if (facts.children.length) out.push(facts);
 
   if (step === 'configure' && model) {
     const group = el('fieldset', 'journey-versions');
-    group.append(el('legend', '', 'Choose a version'));
+    group.append(el('legend', '', t('Choose a version')));
     model.versions.forEach((v) => {
       const label = el('label', 'journey-version');
       const radio = el('input');
@@ -125,49 +128,50 @@ export default async function decorate(block) {
         type: 'radio', name: 'version', value: v, checked: v === (version || model.versions[0]),
       });
       const price = model.versionPrices?.[v];
-      label.append(radio, document.createTextNode(` ${v}${price ? ` · from ${money(price)}` : ''}`));
+      label.append(radio, document.createTextNode(` ${v}${price ? ` · ${tf.fromPrice(money(price))}` : ''}`));
       group.append(label);
     });
-    out.push(group, el('p', 'journey-note', 'Illustrative configurator and prices.'));
+    out.push(group, el('p', 'journey-note', t('Illustrative configurator and prices.')));
   } else if (step === 'stock' && model) {
     const list = el('ul', 'journey-stock');
     model.versions.forEach((v, i) => {
-      list.append(el('li', '', `${model.name} ${v} · ${['Pearl White', 'Gun Metallic', 'Ceramic Grey'][i % 3]} · ${dealer ? dealer.name : 'Nearest dealer'}`));
+      list.append(el('li', '', `${model.name} ${v} · ${tf.colours()[i % 3]} · ${dealer ? dealer.name : tf.nearest()}`));
     });
-    out.push(list, el('p', 'journey-note', 'Illustrative stock list.'));
+    out.push(list, el('p', 'journey-note', t('Illustrative stock list.')));
   } else if (step === 'finance-calculator') {
-    const price = (version && model?.versionPrices?.[version]) || model?.fromPrice || 30000;
+    const price = (version && model?.versionPrices?.[version]) || model?.fromPrice || (market() === 'jp' ? 4000000 : 30000);
+    const unit = market() === 'jp' ? '円' : '£';
     const calc = el('form', 'journey-form journey-calc');
-    const priceF = field('price', 'Cash price (£)', String(price), 'number');
-    const depositF = field('deposit', 'Deposit (£)', String(Math.round(price * 0.1)), 'number');
+    const priceF = field('price', `${t('Cash price')} (${unit})`, String(price), 'number');
+    const depositF = field('deposit', `${t('Deposit')} (${unit})`, String(Math.round(price * 0.1)), 'number');
     const aprF = field('apr', 'APR (%)', '', 'number');
     const termF = el('label', 'journey-field');
     const term = el('select');
-    [24, 36, 48].forEach((m) => term.append(Object.assign(el('option', '', `${m} months`), { value: m, selected: m === 36 })));
-    termF.append(el('span', '', 'Term'), term);
-    const result = el('p', 'journey-result', 'Enter the APR from your quote to see a monthly figure.');
+    [24, 36, 48].forEach((m) => term.append(Object.assign(el('option', '', tf.months(m)), { value: m, selected: m === 36 })));
+    termF.append(el('span', '', t('Term')), term);
+    const result = el('p', 'journey-result', t('Enter the APR from your quote to see a monthly figure.'));
     calc.append(priceF, depositF, aprF, termF, result);
     const update = () => {
       const p = Number(priceF.querySelector('input').value) - Number(depositF.querySelector('input').value);
       const a = aprF.querySelector('input').value;
-      if (p > 0 && a !== '') result.textContent = `About ${money(Math.round(monthlyPayment(p, Number(a), Number(term.value))))} a month over ${term.value} months.`;
+      if (p > 0 && a !== '') result.textContent = tf.monthly(money(Math.round(monthlyPayment(p, Number(a), Number(term.value)))), term.value);
     };
     calc.addEventListener('input', update);
     calc.addEventListener('submit', (e) => e.preventDefault());
-    out.push(calc, el('p', 'journey-note', 'An illustration only, not a quote or an offer of finance. Finance is subject to status; your dealership gives you the representative example.'));
+    out.push(calc, el('p', 'journey-note', t('An illustration only, not a quote or an offer of finance. Finance is subject to status; your dealership gives you the representative example.')));
   } else if (step === 'brochure') {
     out.push(el('p', 'journey-note', model
-      ? `The ${model.name} brochure goes here. It is a placeholder in this prototype.`
-      : 'Brochures go here. They are placeholders in this prototype.'));
+      ? tf.brochure(model.name)
+      : t('Brochures go here. They are placeholders in this prototype.')));
   } else if (step === 'dealers') {
     const list = el('ul', 'journey-dealers');
-    const locate = el('button', 'button secondary', 'Sort by distance from me');
+    const locate = el('button', 'button secondary', t('Sort by distance from me'));
     locate.type = 'button';
     const draw = (origin) => {
       const rows = [...(catalog?.dealers ?? [])]
         .sort((a, b) => (origin
           ? distanceKm(origin, a) - distanceKm(origin, b)
-          : a.name.localeCompare(b.name)));
+          : a.name.localeCompare(b.name, lang())));
       list.replaceChildren(...rows.map((d) => {
         const li = el('li');
         const a = el('a', 'journey-dealer', d.name);
@@ -178,7 +182,7 @@ export default async function decorate(block) {
     };
     locate.addEventListener('click', () => navigator.geolocation?.getCurrentPosition(
       (p) => draw({ lat: p.coords.latitude, lon: p.coords.longitude }),
-      () => { locate.textContent = 'Location not available'; },
+      () => { locate.textContent = t('Location not available'); },
     ));
     draw(null);
     out.push(locate, list);

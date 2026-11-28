@@ -1,4 +1,5 @@
 import { readBlockConfig } from '../../scripts/aem.js';
+import { t } from '../../scripts/i18n.js';
 
 const UNITS = [['days', 86400000], ['hours', 3600000], ['minutes', 60000], ['seconds', 1000]];
 
@@ -24,8 +25,8 @@ export function splitTime(ms) {
 export default function decorate(block) {
   const config = readBlockConfig(block);
   const end = Date.parse(config.ends || '');
-  const label = config.label || 'Offer ends in';
-  const ended = config.ended || 'This offer has ended.';
+  const label = config.label || t('Offer ends in');
+  const ended = config.ended || t('This offer has ended.');
 
   const title = document.createElement('p');
   title.className = 'eyebrow countdown-label';
@@ -36,7 +37,7 @@ export default function decorate(block) {
     const cell = document.createElement('div');
     const value = document.createElement('b');
     const name = document.createElement('span');
-    name.textContent = unit;
+    name.textContent = t(unit);
     cell.append(value, name);
     row.append(cell);
     return value;
@@ -44,7 +45,7 @@ export default function decorate(block) {
   block.replaceChildren(title, row);
 
   if (Number.isNaN(end)) {
-    title.textContent = 'Add an end date to the countdown';
+    title.textContent = t('Add an end date to the countdown');
     row.hidden = true;
     return;
   }
